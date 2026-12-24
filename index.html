@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Una sorpresa de Navidad 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:1.25rem/1.5 'Patrick Hand',cursive;text-align:center;color:#171717;overflow-x:hidden;padding:24px 12px;
+background:repeating-linear-gradient(#d8403a 0 14px,#fff 14px 22px,#bcc96a 22px 36px,#fff 36px 44px)}
+main{max-width:600px;margin:auto;background:#fff;border:4px solid #111;border-radius:36px;padding:14px}
+.in{border:3px dashed #111;border-radius:26px;padding:24px 14px}
+h1,h2{color:#a90f12;font-weight:400;line-height:1.3}
+h1{font-size:2rem}h2{font-size:1.7rem;margin:18px 0}
+p{margin:16px 0}
+.rosa{background:#ffe3e3;color:#a90f12;border-radius:20px;padding:12px}
+.pd{background:#fff5d6;border-radius:20px;padding:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#c4121a;color:#fff;padding:8px 22px}
+button:focus-visible{outline:3px solid #2b7a2b;outline-offset:2px}
+.js #todo{display:none}
+.js .abierta #todo{display:block;animation:ver 1s}
+.abierta #abrir{display:none}
+.car{position:relative;height:min(75vh,520px);overflow:hidden;border-radius:20px;background:#111;margin:20px 0 10px;touch-action:pan-y}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(60px) scale(.9) rotate(3deg);transition:.8s;background:center/cover}
+.slide::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(20px) brightness(.6)}
+.slide img{position:relative;width:100%;height:100%;object-fit:contain}
+.slide.on{opacity:1;transform:none}
+.slide.on img{animation:zoom 5s ease-out both}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:16px}
+.nieve{position:fixed;top:-30px;pointer-events:none;animation:caer linear infinite;z-index:2}
+@keyframes zoom{to{transform:scale(1.08)}}
+@keyframes ver{from{opacity:0;transform:translateY(30px)}}
+@keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.nieve{display:none}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<main><div class="in">
+<h1>Quiero darte las gracias de corazón por todo, por cada momento, por los detalles y por todo lo compartido.</h1>
+<p><button id="abrir">Abrir mi regalo 🎁</button></p>
+<div id="todo">
+<div class="car" aria-label="Carrusel de fotos"></div>
+<div class="ctrl"><button id="ant" aria-label="Foto anterior">❮</button><span id="num" aria-live="polite"></span><button id="sig" aria-label="Foto siguiente">❯</button></div>
+<p>Te deseo siempre lo mejor, que la vida te regale muchas cosas bonitas y que nunca te falten motivos para sonreír.</p>
+<p>Espero que tengas una Navidad maravillosa, llena de alegría, amor y como sé que no tienes novio y conseguís solo puros babosos 🤣🤣 pero me tenes a mi y conmigo vivo no puedes ser solo espectadora. Por eso me tomé el atrevimiento de hacerte este detalle con todo el amor, también te deseo que tengas tranquilidad y momentos especiales junto a las personas que quieres.</p>
+<h2>¡Que tengas una excelente y muy feliz Navidad! 🎄❤️</h2>
+<p>También espero que disfrutes mucho tu regalo. Lo escogí con mucho cariño y deseo de todo corazón que te guste y lo disfrutes tanto como yo disfruté preparándolo para ti.</p>
+<p class="rosa">Nunca olvides que eres la mujer más linda de todo el mundo y que tienes los ojos más lindos y sonrisa que cualquier man quisiera tener. ❤️</p>
+<p class="pd">Pdta: Deja de conseguir babosos 🤣</p>
+<h2>¡Un abrazo enorme y mis mejores deseos siempre! 🎁✨</h2>
+<p aria-hidden="true">🎅 🐧 🦒 🐰</p>
+</div>
+</div></main>
+<script>
+const car=document.querySelector('.car'),N=6;
+for(let i=1;i<=N;i++){const d=document.createElement('div');d.className='slide';d.style.backgroundImage=`url(foto${i}.jpg)`;d.innerHTML=`<img src="foto${i}.jpg" alt="Foto ${i} juntos">`;car.append(d)}
+let a=0,t,x;
+function ir(n){a=(n+N)%N;[...car.children].forEach((s,i)=>s.classList.toggle('on',i===a));num.textContent=`${a+1} / ${N}`;clearTimeout(t);t=setTimeout(()=>ir(a+1),4500)}
+ant.onclick=()=>ir(a-1);sig.onclick=()=>ir(a+1);
+car.onpointerdown=e=>x=e.clientX;
+car.onpointerup=e=>{const d=e.clientX-x;if(Math.abs(d)>40)ir(a+(d<0?1:-1))};
+abrir.onclick=()=>{document.querySelector('main').classList.add('abierta');ir(0)};
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='nieve';s.textContent=['❄️','✨','❤️'][i%3];s.style.cssText=`left:${Math.random()*95}%;animation-duration:${6+Math.random()*6}s;animation-delay:-${Math.random()*10}s`;document.body.append(s)}
+</script>
+</body>
+</html>

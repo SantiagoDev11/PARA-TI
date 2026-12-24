@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Código QR de la carta</title>
+<style>body{font-family:sans-serif;background:#fff;color:#000;text-align:center;padding:30px}#qr{display:inline-block;padding:24px}p{word-break:break-all}</style></head>
+<body>
+<h2>Escanéame 💌</h2>
+<div id="qr"></div>
+<p id="url"></p>
+<p>Toma una captura de pantalla o imprime esta página.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var u=new URL('./',location.href).href;
+document.getElementById('url').textContent=u;
+new QRCode(document.getElementById('qr'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});
+</script>
+</body></html>
