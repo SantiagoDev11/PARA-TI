@@ -21,7 +21,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#c4121
 button:focus-visible{outline:3px solid #2b7a2b;outline-offset:2px}
 .js #todo{display:none}
 .js .abierta #todo{display:block;animation:ver 1s}
-.abierta #abrir{display:none}
+.abierta #portada{display:none}
+#portada{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
 .car{position:relative;height:min(75vh,520px);overflow:hidden;border-radius:20px;background:#111;margin:20px 0 10px;touch-action:pan-y}
 .slide{position:absolute;inset:0;opacity:0;transform:translateX(60px) scale(.9) rotate(3deg);transition:.8s;background:center/cover}
 .slide::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(20px) brightness(.6)}
@@ -39,9 +40,12 @@ button:focus-visible{outline:3px solid #2b7a2b;outline-offset:2px}
 </head>
 <body>
 <main><div class="in">
-<h1>Quiero darte las gracias de corazón por todo, por cada momento, por los detalles y por todo lo compartido.</h1>
-<p><button id="abrir">Abrir mi regalo 🎁</button></p>
+<div id="portada">
+<h1>Tienes un regalo de Navidad 🎄</h1>
+<p><button id="abrir">Abre mi regalo 🎁</button></p>
+</div>
 <div id="todo">
+<h2>Quiero darte las gracias de corazón por todo, por cada momento, por los detalles y por todo lo compartido.</h2>
 <p>Te deseo siempre lo mejor, que la vida te regale muchas cosas bonitas y que nunca te falten motivos para sonreír.</p>
 <p>Espero que tengas una Navidad maravillosa, llena de alegría, amor y como sé que no tienes novio y conseguís solo puros babosos 🤣🤣 pero me tenes a mi y conmigo vivo no puedes ser solo espectadora. Por eso me tomé el atrevimiento de hacerte este detalle con todo el amor, también te deseo que tengas tranquilidad y momentos especiales junto a las personas que quieres.</p>
 <h2>¡Que tengas una excelente y muy feliz Navidad! 🎄❤️</h2>
